@@ -217,6 +217,38 @@ npx ccstatusline@latest
 | 2026-02-20 | MCP | Fetch | 安装 | stdio 传输，网页内容抓取 |
 | 2026-02-20 | MCP | Memory | 安装 | stdio 传输，持久化知识图谱 |
 | 2026-02-20 | 工具 | ccstatusline | 安装 | 状态栏自定义，显示 token/上下文等 |
+| 2026-02-21 | 工具 | Kiro CLI | 安装 | 终端智能补全 + AI 聊天，原 Amazon Q / Fig |
+
+### Kiro CLI（原 Amazon Q / Fig）
+
+- 项目地址：https://github.com/aws/amazon-q-developer-cli
+- 安装时间：2026-02-21
+- 用途：终端 IDE 风格智能补全，支持 600+ 命令行工具的子命令、参数提示；AI 聊天可用自然语言生成 shell 命令
+
+安装命令：
+```bash
+brew install amazon-q
+```
+
+> 注意：目前 brew 安装后实际包名已更名为 `kiro-cli`，命令为 `kiro-cli` 而非 `q`。
+
+配置步骤：
+1. 登录：`kiro-cli login`（支持 Google 账号）
+2. 集成 shell：`kiro-cli integrations install dotfiles`
+3. 在 `~/.zshrc` 中确保 `$HOME/.local/bin` 在 PATH 中
+4. 重启终端使生效
+5. 验证：`kiro-cli doctor`
+
+在 `~/.zshrc` 中添加了 alias 方便使用：
+```bash
+alias q="kiro-cli"
+```
+
+常用命令：
+- `kiro-cli doctor` — 诊断安装状态
+- `kiro-cli chat` — AI 聊天（自然语言转命令）
+- `kiro-cli status` — 查看状态
+- `kiro-cli logout` — 登出
 
 ---
 
